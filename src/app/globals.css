@@ -1,26 +1,339 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* @import "tw-animate-css"; */
+/* @import "shadcn/tailwind.css"; */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@custom-variant dark (&:is(.dark *));
 
-@media (prefers-color-scheme: dark) {
+/* ================= BASE ================= */
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Light mode */
+    --background: 240 30% 97%;
+    --foreground: 230 35% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 35% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 35% 10%;
+
+    --primary: 158 70% 42%;
+    --primary-foreground: 230 40% 8%;
+    --primary-glow: 152 84% 62%;
+
+    --secondary: 258 70% 68%;
+    --secondary-foreground: 230 40% 8%;
+    --secondary-glow: 270 95% 78%;
+
+    --muted: 230 25% 92%;
+    --muted-foreground: 230 15% 40%;
+
+    --accent: 258 70% 68%;
+    --accent-foreground: 230 40% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 230 25% 88%;
+    --input: 230 25% 88%;
+    --ring: 158 70% 42%;
+
+    --radius: 1rem;
+
+    /* Glass */
+    --glass-bg: 0 0% 100% / 0.55;
+    --glass-border: 230 25% 80% / 0.5;
+
+    /* Gradients */
+    --gradient-aurora: linear-gradient(
+      135deg,
+      hsl(158 84% 55% / 0.85),
+      hsl(258 90% 70% / 0.85)
+    );
+    --gradient-hero: radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      hsl(258 90% 75% / 0.25),
+      transparent 60%
+    );
+    --gradient-text: linear-gradient(
+      120deg,
+      hsl(158 84% 45%),
+      hsl(258 90% 65%) 50%,
+      hsl(290 90% 70%)
+    );
+
+    /* Shadows */
+    --shadow-glow-mint: 0 0 60px hsl(158 84% 55% / 0.35);
+    --shadow-glow-violet: 0 0 60px hsl(258 90% 70% / 0.35);
+    --shadow-glass: 0 8px 32px hsl(230 50% 10% / 0.08);
+  }
+
+  .dark {
+    --background: 232 40% 6%;
+    --foreground: 230 30% 96%;
+
+    --card: 232 35% 9%;
+    --card-foreground: 230 30% 96%;
+
+    --popover: 232 35% 9%;
+    --popover-foreground: 230 30% 96%;
+
+    --primary: 152 84% 60%;
+    --primary-foreground: 232 40% 6%;
+    --primary-glow: 152 95% 70%;
+
+    --secondary: 258 90% 72%;
+    --secondary-foreground: 232 40% 6%;
+    --secondary-glow: 270 95% 80%;
+
+    --muted: 232 25% 14%;
+    --muted-foreground: 230 15% 65%;
+
+    --accent: 258 90% 72%;
+    --accent-foreground: 232 40% 6%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 232 25% 18%;
+    --input: 232 25% 16%;
+    --ring: 152 84% 60%;
+
+    --glass-bg: 232 35% 12% / 0.45;
+    --glass-border: 230 50% 70% / 0.18;
+
+    --gradient-aurora: linear-gradient(
+      135deg,
+      hsl(152 95% 60% / 0.9),
+      hsl(258 95% 72% / 0.9)
+    );
+    --gradient-hero: radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      hsl(258 95% 60% / 0.35),
+      transparent 60%
+    );
+    --gradient-text: linear-gradient(
+      120deg,
+      hsl(152 95% 65%),
+      hsl(258 95% 78%) 50%,
+      hsl(290 95% 78%)
+    );
+
+    --shadow-glow-mint: 0 0 80px hsl(152 95% 55% / 0.45);
+    --shadow-glow-violet: 0 0 80px hsl(258 95% 65% / 0.45);
+    --shadow-glass: 0 8px 32px hsl(0 0% 0% / 0.4);
+  }
+
+  /* ── @apply এর বদলে pure CSS ── */
+  * {
+    border-color: hsl(var(--border));
+    outline-color: hsl(var(--ring) / 0.5);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: "Manrope", system-ui, sans-serif;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "Manrope", system-ui, sans-serif;
+    transition:
+      background-color 0.5s ease,
+      color 0.5s ease;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Sora", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Lenis recommended styles */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ================= COMPONENTS ================= */
+@layer components {
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-strong {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow:
+      var(--shadow-glass),
+      inset 0 1px 0 hsl(0 0% 100% / 0.06);
+  }
+
+  .text-aurora {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .border-aurora {
+    position: relative;
+  }
+  .border-aurora::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-aurora);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .glow-mint {
+    box-shadow: var(--shadow-glow-mint);
+  }
+  .glow-violet {
+    box-shadow: var(--shadow-glow-violet);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--foreground) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground) / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(
+      ellipse 70% 60% at 50% 30%,
+      #000 30%,
+      transparent 80%
+    );
+  }
+}
+
+/* ================= UTILITIES ================= */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container {
+      max-width: 640px;
+    }
+  }
+  @media (min-width: 768px) {
+    .container {
+      max-width: 768px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      max-width: 1024px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container {
+      max-width: 1280px;
+    }
+  }
+  @media (min-width: 1536px) {
+    .container {
+      max-width: 1536px;
+    }
+  }
+}
+
+/* ================= THEME INLINE ================= */
+@theme inline {
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-display: var(--font-sora), "Sora", system-ui, sans-serif;
+  --font-heading: var(--font-display);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
